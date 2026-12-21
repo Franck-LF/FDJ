@@ -21,48 +21,70 @@ header[data-testid="stHeader"] {
     padding: 0.35rem 2rem 2rem;
 }
 
-/* Bannière avec un léger retrait latéral, hauteur réduite et dégradé. */
+/* Bannière compacte aux couleurs bleu et jaune de FDJ. */
 .hero-banner {
     position: relative;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    gap: 1rem;
     box-sizing: border-box;
     width: 100%;
-    min-height: 105px;
+    min-height: 52px;
     margin: 0 0 2rem;
-    padding: 0.5rem 2rem;
+    padding: 0.2rem 1.25rem;
     overflow: hidden;
     border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 22px;
+    border-radius: 18px;
     background:
-        radial-gradient(circle at 85% 20%, rgba(120, 166, 255, 0.4), transparent 28%),
-        linear-gradient(120deg, #172554 0%, #3730a3 55%, #6d28d9 100%);
+        radial-gradient(circle at 88% 0%, rgba(255, 213, 0, 0.28), transparent 25%),
+        linear-gradient(110deg, #0046ad 0%, #0068c9 58%, #0879d1 100%);
     color: #fff;
-    box-shadow: 0 16px 40px rgba(49, 46, 129, 0.2);
+    box-shadow: 0 10px 24px rgba(0, 70, 173, 0.18);
 }
 
-/* Zone contenant le titre, le surtitre et la description. */
+/* Bannière Loto en bleu clair, avec un texte contrasté en bleu foncé. */
+.hero-banner--loto {
+    background:
+        radial-gradient(circle at 88% 0%, rgba(255, 213, 0, 0.24), transparent 25%),
+        linear-gradient(110deg, #d9f1ff 0%, #b4e3fb 58%, #85cff4 100%);
+    color: #003b71;
+    box-shadow: 0 10px 24px rgba(0, 70, 173, 0.12);
+}
+
+/* Bannière EuroMillions en bleu marine avec un accent doré. */
+.hero-banner--euromillions {
+    background:
+        radial-gradient(circle at 88% 0%, rgba(255, 213, 0, 0.24), transparent 25%),
+        linear-gradient(110deg, #06143d 0%, #0a2355 58%, #123a78 100%);
+    color: #fff;
+    box-shadow: 0 10px 24px rgba(3, 14, 42, 0.35);
+}
+
+/* Logo FDJ affiché à gauche de la bannière. */
+.hero-logo {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    place-items: center;
+    border-radius: 50%;
+    padding: 3px;
+    background: #fff;
+    object-fit: contain;
+}
+
+/* Zone contenant le titre et la description de la bannière. */
 .hero-content {
     position: relative;
     z-index: 1;
-}
-
-/* Petit libellé au-dessus du titre principal. */
-.hero-eyebrow {
-    display: inline-block;
-    margin-bottom: 0.7rem;
-    color: #c7d2fe;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.16em;
+    flex: 1;
 }
 
 /* Titre principal de la bannière. */
 .hero-banner h1 {
     margin: 0;
-    color: #fff;
-    font-size: clamp(1.5rem, 3vw, 2rem);
+    color: inherit;
+    font-size: clamp(1.1rem, 2.4vw, 1.5rem);
     font-weight: 750;
     letter-spacing: -0.04em;
     line-height: 1.15;
@@ -70,24 +92,25 @@ header[data-testid="stHeader"] {
 
 /* Texte descriptif sous le titre. */
 .hero-banner p {
-    margin: 0.8rem 0 0;
-    color: #e0e7ff;
-    font-size: 1rem;
+    margin: 0.2rem 0 0;
+    color: inherit;
+    font-size: 0.78rem;
+    line-height: 1.2;
+    opacity: 0.88;
 }
 
 /* Tuile décorative avec la flèche à droite de la bannière. */
 .hero-mark {
     display: grid;
-    width: 56px;
-    height: 56px;
-    flex: 0 0 56px;
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
     place-items: center;
-    margin-left: 1.5rem;
     border: 1px solid rgba(255, 255, 255, 0.35);
-    border-radius: 18px;
+    border-radius: 13px;
     background: rgba(255, 255, 255, 0.14);
-    color: #fff;
-    font-size: 2rem;
+    color: inherit;
+    font-size: 1.5rem;
     font-weight: 300;
     transform: rotate(8deg);
     backdrop-filter: blur(8px);
@@ -100,19 +123,35 @@ header[data-testid="stHeader"] {
         padding: 0.25rem 1rem 1.5rem;
     }
 
-    /* Ajuste l’espace intérieur de la bannière sur mobile. */
+    /* Réduit les espacements et la hauteur minimale sur mobile. */
     .hero-banner {
-        min-height: 90px;
-        padding: 0.5rem 1rem;
+        min-height: 45px;
+        gap: 0.65rem;
+        padding: 0.2rem 0.75rem;
+    }
+
+    /* Réduit le logo FDJ sur les petits écrans. */
+    .hero-logo {
+        width: 36px;
+        height: 36px;
+        flex-basis: 36px;
+    }
+
+    /* Compacte le titre et la description sur mobile. */
+    .hero-banner h1 {
+        font-size: 1rem;
+    }
+
+    .hero-banner p {
+        font-size: 0.7rem;
     }
 
     /* Réduit la tuile décorative pour les écrans étroits. */
     .hero-mark {
-        width: 44px;
-        height: 44px;
-        flex-basis: 44px;
-        margin-left: 1rem;
-        border-radius: 14px;
-        font-size: 1.5rem;
+        width: 32px;
+        height: 32px;
+        flex-basis: 32px;
+        border-radius: 11px;
+        font-size: 1.25rem;
     }
 }

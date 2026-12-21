@@ -1,0 +1,48 @@
+import base64
+from typing import Literal
+
+import streamlit as st
+
+from utils.constants import CSS_FILE, LOGO_FILE
+
+
+def render_shared_layout(
+    nb_draws: int,
+    game: Literal["loto", "euromillions"],
+) -> int:
+    logo_data = base64.b64encode(LOGO_FILE.read_bytes()).decode("ascii")
+    st.markdown(
+        f"<style>{CSS_FILE.read_text(encoding='utf-8')}</style>",
+        unsafe_allow_html=True,
+    )
+
+    with st.sidebar:
+        st.title("En bref")
+        st.caption("Nombre de tirages à afficher")
+        if nb_draws < 1:
+            st.warning("Aucun tirage disponible.")
+            selected_draws = 0
+        else:
+            selected_draws = st.slider(
+                "Tirages",
+                min_value=1,
+                max_value=nb_draws,
+                value=10,
+            )
+        st.metric("Tirages affichés", selected_draws)
+
+    st.markdown(
+        f"""
+        <header class="hero-banner hero-banner--{game}">
+            <img class="hero-logo" src="data:image/png;base64,{logo_data}" alt="Logo FDJ">
+            <div class="hero-content">
+                <h1>Vos données, en un coup d’œil</h1>
+                <p>Suivez l’évolution de vos indicateurs simplement.</p>
+            </div>
+            <div class="hero-mark" aria-hidden="true">↗</div>
+        </header>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    return selected_draws
