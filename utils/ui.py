@@ -1,3 +1,4 @@
+
 import base64
 from typing import Literal
 
@@ -6,16 +7,26 @@ import streamlit as st
 from utils.constants import CSS_FILE, LOGO_FILE
 
 
-def render_shared_layout(
-    nb_draws: int,
-    game: Literal["loto", "euromillions"],
-) -> int:
+def render_shared_layout(nb_draws: int,
+                         game: Literal["loto", "euromillions"]
+                         ) -> int:
+    '''
+        Set up the display of all pages and load the sidebar
+        Args:
+         - nb_draws: number of draws,
+         - game: name of the game,
+        Return:
+         Slider value (which correspond with number of draws user chose).
+    '''
+
+    # Load LOGO
     logo_data = base64.b64encode(LOGO_FILE.read_bytes()).decode("ascii")
     st.markdown(
         f"<style>{CSS_FILE.read_text(encoding='utf-8')}</style>",
         unsafe_allow_html=True,
     )
 
+    # Load Sidebar
     with st.sidebar:
         st.title("En bref")
         st.caption("Nombre de tirages à afficher")
@@ -31,12 +42,13 @@ def render_shared_layout(
             )
         st.metric("Tirages affichés", selected_draws)
 
+    # Display Banner (color depends of 'game')
     st.markdown(
         f"""
         <header class="hero-banner hero-banner--{game}">
             <img class="hero-logo" src="data:image/png;base64,{logo_data}" alt="Logo FDJ">
             <div class="hero-content">
-                <h1>Vos données, en un coup d’œil</h1>
+                <h1> {game.upper()}</h1>
                 <p>Suivez l’évolution de vos indicateurs simplement.</p>
             </div>
             <div class="hero-mark" aria-hidden="true">↗</div>

@@ -21,6 +21,14 @@ header[data-testid="stHeader"] {
     padding: 0.35rem 2rem 2rem;
 }
 
+
+
+/* -------------------------------------------------------------------------
+ *
+ * Main banner of the application
+ *
+ * ------------------------------------------------------------------------- */
+
 /* Bannière compacte aux couleurs bleu et jaune de FDJ. */
 .hero-banner {
     position: relative;
@@ -58,6 +66,33 @@ header[data-testid="stHeader"] {
         linear-gradient(110deg, #06143d 0%, #0a2355 58%, #123a78 100%);
     color: #fff;
     box-shadow: 0 10px 24px rgba(3, 14, 42, 0.35);
+}
+
+/* Bannière EuroDreams dans des tons violets. */
+.hero-banner--eurodreams {
+    background:
+        radial-gradient(circle at 88% 0%, rgba(232, 213, 255, 0.3), transparent 25%),
+        linear-gradient(110deg, #542080 0%, #7b35a8 58%, #a45ac4 100%);
+    color: #fff;
+    box-shadow: 0 10px 24px rgba(84, 32, 128, 0.25);
+}
+
+/* Bannière Keno dans des tons pourpres. */
+.hero-banner--keno {
+    background:
+        radial-gradient(circle at 88% 0%, rgba(255, 210, 245, 0.28), transparent 25%),
+        linear-gradient(110deg, #501047 0%, #76145f 58%, #9b2877 100%);
+    color: #fff;
+    box-shadow: 0 10px 24px rgba(80, 16, 71, 0.28);
+}
+
+/* Bannière Crescendo dans des tons orange. */
+.hero-banner--crescendo {
+    background:
+        radial-gradient(circle at 88% 0%, rgba(255, 244, 204, 0.4), transparent 25%),
+        linear-gradient(110deg, #f6b438 0%, #f28a24 58%, #e9681b 100%);
+    color: #572b0a;
+    box-shadow: 0 10px 24px rgba(214, 105, 24, 0.22);
 }
 
 /* Logo FDJ affiché à gauche de la bannière. */
@@ -154,4 +189,51 @@ header[data-testid="stHeader"] {
         border-radius: 11px;
         font-size: 1.25rem;
     }
+}
+
+/* -------------------------------------------------------------------------
+ *
+ * Sidebar buttons to navigate between games
+ *
+ * ------------------------------------------------------------------------- */
+
+/* Boutons de navigation des jeux */
+[data-testid="stSidebarNav"] a {
+    background-color: #78d5f1;
+    color: white !important;
+    border-radius: 10px;
+    padding: 4px 8px;
+    margin-bottom: 4px;
+    width: 80%;
+    transition: all 0.2s ease;
+}
+
+/* To hide the default button in side bar pages navigation */
+[data-testid="stSidebarNav"] a[href="/"] {
+    display: none !important;
+}
+
+/* Texte des boutons */
+[data-testid="stSidebarNav"] a p {
+    font-size: 20px !important;
+    font-weight: 500 !important;
+    color: white !important;
+}
+
+/* Survol des boutons */
+[data-testid="stSidebarNav"] a:hover {
+    background-color: #4c6d9a;
+    color: #38BDF8 !important;
+}
+
+/* Bouton de la page active */
+[data-testid="stSidebarNav"] a[aria-current="page"] {
+    background-color: #1c49ac;
+    color: white !important;
+    border-left: 6px solid #38BDF8;
+}
+
+/* Espacement entre les boutons */
+[data-testid="stSidebarNav"] ul {
+    gap: 3px;
 }
