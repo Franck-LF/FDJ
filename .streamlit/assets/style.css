@@ -44,14 +44,14 @@ header[data-testid="stHeader"] {
     border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 18px;
     background:
-        radial-gradient(circle at 88% 0%, rgba(255, 213, 0, 0.28), transparent 25%),
+        /* radial-gradient(circle at 88% 0%, rgba(255, 213, 0, 0.28), transparent 25%), */
         linear-gradient(110deg, #0046ad 0%, #0068c9 58%, #0879d1 100%);
     color: #fff;
     box-shadow: 0 10px 24px rgba(0, 70, 173, 0.18);
 }
 
-/* Bannière Loto en bleu clair, avec un texte contrasté en bleu foncé. */
-.hero-banner--loto {
+/* Bannière Accueil en bleu clair, avec un texte contrasté en bleu foncé. */
+.hero-banner--accueil {
     background:
         radial-gradient(circle at 88% 0%, rgba(255, 213, 0, 0.24), transparent 25%),
         linear-gradient(110deg, #d9f1ff 0%, #b4e3fb 58%, #85cff4 100%);
@@ -59,11 +59,19 @@ header[data-testid="stHeader"] {
     box-shadow: 0 10px 24px rgba(0, 70, 173, 0.12);
 }
 
+/* Bannière Loto en bleu clair, avec un texte contrasté en bleu foncé. */
+.hero-banner--loto {
+    background:
+        /* radial-gradient(circle at 88% 0%, rgba(255, 213, 0, 0.24), transparent 25%), */
+        linear-gradient(110deg, #5ba7d3 0%, #b4e3fb 58%, #85cff4 100%);
+    color: #003b71;
+    box-shadow: 0 10px 24px rgba(0, 70, 173, 0.12);
+}
+
 /* Bannière EuroMillions en bleu marine avec un accent doré. */
 .hero-banner--euromillions {
     background:
-        radial-gradient(circle at 88% 0%, rgba(255, 213, 0, 0.24), transparent 25%),
-        linear-gradient(110deg, #06143d 0%, #0a2355 58%, #123a78 100%);
+        linear-gradient(110deg, #0d2f95 0%, #0a2355 58%, #123a78 100%);
     color: #fff;
     box-shadow: 0 10px 24px rgba(3, 14, 42, 0.35);
 }
@@ -71,7 +79,6 @@ header[data-testid="stHeader"] {
 /* Bannière EuroDreams dans des tons violets. */
 .hero-banner--eurodreams {
     background:
-        radial-gradient(circle at 88% 0%, rgba(232, 213, 255, 0.3), transparent 25%),
         linear-gradient(110deg, #542080 0%, #7b35a8 58%, #a45ac4 100%);
     color: #fff;
     box-shadow: 0 10px 24px rgba(84, 32, 128, 0.25);
@@ -80,7 +87,6 @@ header[data-testid="stHeader"] {
 /* Bannière Keno dans des tons pourpres. */
 .hero-banner--keno {
     background:
-        radial-gradient(circle at 88% 0%, rgba(255, 210, 245, 0.28), transparent 25%),
         linear-gradient(110deg, #501047 0%, #76145f 58%, #9b2877 100%);
     color: #fff;
     box-shadow: 0 10px 24px rgba(80, 16, 71, 0.28);
@@ -89,7 +95,6 @@ header[data-testid="stHeader"] {
 /* Bannière Crescendo dans des tons orange. */
 .hero-banner--crescendo {
     background:
-        radial-gradient(circle at 88% 0%, rgba(255, 244, 204, 0.4), transparent 25%),
         linear-gradient(110deg, #f6b438 0%, #f28a24 58%, #e9681b 100%);
     color: #572b0a;
     box-shadow: 0 10px 24px rgba(214, 105, 24, 0.22);
@@ -134,23 +139,6 @@ header[data-testid="stHeader"] {
     opacity: 0.88;
 }
 
-/* Tuile décorative avec la flèche à droite de la bannière. */
-.hero-mark {
-    display: grid;
-    width: 38px;
-    height: 38px;
-    flex: 0 0 38px;
-    place-items: center;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    border-radius: 13px;
-    background: rgba(255, 255, 255, 0.14);
-    color: inherit;
-    font-size: 1.5rem;
-    font-weight: 300;
-    transform: rotate(8deg);
-    backdrop-filter: blur(8px);
-}
-
 /* Ajustements de la bannière et de la tuile sur les petits écrans. */
 @media (max-width: 600px) {
     /* Préserve le retrait latéral et la hauteur compacte sur mobile. */
@@ -181,14 +169,6 @@ header[data-testid="stHeader"] {
         font-size: 0.7rem;
     }
 
-    /* Réduit la tuile décorative pour les écrans étroits. */
-    .hero-mark {
-        width: 32px;
-        height: 32px;
-        flex-basis: 32px;
-        border-radius: 11px;
-        font-size: 1.25rem;
-    }
 }
 
 /* -------------------------------------------------------------------------
@@ -196,6 +176,17 @@ header[data-testid="stHeader"] {
  * Sidebar buttons to navigate between games
  *
  * ------------------------------------------------------------------------- */
+
+/* Supprime l'en-tête vide qui réserve de l'espace au-dessus de la navigation. */
+[data-testid="stSidebarHeader"] {
+    display: none !important;
+}
+
+/* Contrôle l'espace au-dessus des boutons de navigation. */
+ [data-testid="stSidebarNav"] {
+    padding-top: 1rem !important;
+    /* margin-top: 20 !important;    */
+}
 
 /* Boutons de navigation des jeux */
 [data-testid="stSidebarNav"] a {

@@ -8,7 +8,11 @@ from utils.constants import CSS_FILE, LOGO_FILE
 
 
 def render_shared_layout(nb_draws: int,
-                         game: Literal["loto", "euromillions"]
+                         game: Literal["loto", 
+                                       "euromillions", 
+                                       'eurodreams', 
+                                       'keno', 
+                                       'crescendo']
                          ) -> int:
     '''
         Set up the display of all pages and load the sidebar
@@ -28,14 +32,14 @@ def render_shared_layout(nb_draws: int,
 
     # Load Sidebar
     with st.sidebar:
-        st.title("En bref")
-        st.caption("Nombre de tirages à afficher")
+        # st.title("En bref")
+        # st.caption("Nombre de tirages à afficher")
         if nb_draws < 1:
             st.warning("Aucun tirage disponible.")
             selected_draws = 0
         else:
             selected_draws = st.slider(
-                "Tirages",
+                "Nombre de tirages",
                 min_value=1,
                 max_value=nb_draws,
                 value=10,
@@ -49,9 +53,7 @@ def render_shared_layout(nb_draws: int,
             <img class="hero-logo" src="data:image/png;base64,{logo_data}" alt="Logo FDJ">
             <div class="hero-content">
                 <h1> {game.upper()}</h1>
-                <p>Suivez l’évolution de vos indicateurs simplement.</p>
             </div>
-            <div class="hero-mark" aria-hidden="true">↗</div>
         </header>
         """,
         unsafe_allow_html=True,

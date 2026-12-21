@@ -10,7 +10,8 @@ st.set_page_config(initial_sidebar_state="expanded")
 
 pg = st.navigation(
     [
-        st.Page("pages/1_Loto.py", title="Loto"),
+        st.Page("pages/0_Accueil.py", title="Accueil"),
+        st.Page("pages/1_Loto.py", title="Loto", default=True), 
         st.Page("pages/2_Euromillions.py", title="Euromillions"),
         st.Page("pages/3_Eurodreams.py", title="Eurodreams"),
         st.Page("pages/4_Keno.py", title="Keno"),
