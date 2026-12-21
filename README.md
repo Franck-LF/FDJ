@@ -1,48 +1,58 @@
 # FDJ
 
-Application multipage Streamlit pour visualiser les tirages FDJ. La page
-d'accueil affiche actuellement un graphique et l'historique du Loto.
+Application multipage Streamlit pour visualiser les tirages FDJ. La page Loto
+présente l'historique et les fréquences des numéros. Les pages EuroMillions,
+EuroDreams, Keno et Crescendo utilisent actuellement des données fictives de
+démonstration.
 
 ## Architecture
 
 ```text
 FDJ/
-├── app.py                         # Page d'accueil et tableau de bord
-├── pages/
-│   ├── 1_Loto.py                  # Page Loto (contenu à développer)
-│   └── 2_Euromillions.py          # Page EuroMillions (contenu à développer)
-├── utils/
-│   ├── __init__.py
-│   ├── constants.py               # Chemins et constantes partagés
-│   └── ui.py                      # Bannière et sidebar communes
+├── .streamlit/
+│   ├── config.toml                # Configuration du thème Streamlit
+│   └── assets/
+│       ├── style.css              # Styles de l'interface
+│       └── logo.png               # Logo intégré à la bannière
 ├── calculations/
 │   └── update_data.py             # Téléchargement et mise à jour des données
 ├── data/
 │   └── loto_full.csv              # Historique des tirages du Loto
-├── .streamlit/
-│   ├── config.toml                # Configuration du thème Streamlit
-│   └── assets/
-│       └── style.css              # Styles de l'interface
-├── assets/
-│   └── logo.png                   # Logo affiché dans la bannière
 ├── notebooks/
 │   └── nb.ipynb                   # Notebook d'exploration
+├── pages/
+│   ├── 1_Loto.py                  # Historique et fréquences du Loto
+│   ├── 2_Euromillions.py          # EuroMillions avec données fictives
+│   ├── 3_Eurodreams.py            # EuroDreams avec données fictives
+│   ├── 4_Keno.py                  # Keno avec données fictives
+│   └── 5_Crescendo.py             # Crescendo avec données fictives
+├── utils/
+│   ├── __init__.py
+│   ├── constants.py               # Chemins et constantes partagés
+│   ├── data_loader.py             # Chargement des données
+│   └── ui.py                      # Bannière et sidebar communes
 ├── .gitignore
-├── requirements.txt
-└── README.md
+├── app.py                         # Point d'entrée et navigation Streamlit
+├── README.md
+└── requirements.txt
 ```
 
-### Organisation des pages
+## Pages et interface
 
-Streamlit utilise `app.py` comme page d'accueil et les scripts de `pages/` comme
-pages supplémentaires. Chaque page appelle `render_shared_layout()` depuis
-`utils/ui.py` pour afficher la bannière et la sidebar communes. La bannière
-utilise un thème bleu clair pour le Loto et bleu marine pour l'EuroMillions. Le
-contenu spécifique à une page vient ensuite dans son propre fichier.
+`app.py` déclare les pages avec `st.navigation` et lance la page sélectionnée.
+Chaque script de `pages/` appelle `render_shared_layout()` dans `utils/ui.py`,
+qui affiche la sidebar et la bannière commune. La sidebar contient un slider
+pour choisir le nombre de tirages à afficher.
 
-Les éléments réutilisables de l'interface vont dans `utils/ui.py`. Les chemins
-partagés sont définis dans `utils/constants.py`, et les traitements de données
-peuvent être regroupés dans `calculations/`.
+La bannière adapte sa couleur au jeu : bleu clair pour le Loto, bleu marine
+pour EuroMillions, violet pour EuroDreams, pourpre pour Keno et orange pour
+Crescendo. Ces variantes sont définies dans `.streamlit/assets/style.css`.
+Le logo `.streamlit/assets/logo.png` est intégré au HTML de la bannière.
+
+La page Loto affiche les fréquences des numéros principaux (1 à 49), la
+fréquence du numéro chance `B1` et l'historique des tirages sélectionnés. Les
+pages EuroMillions, EuroDreams, Keno et Crescendo contiennent pour l'instant
+10 tirages fictifs chacune, à remplacer par les données réelles.
 
 ## Installation et lancement
 
@@ -60,6 +70,6 @@ L'application s'attend à trouver l'historique du Loto dans
 
 ## Données
 
-La page d'accueil charge les données du Loto avec Pandas et met la lecture en
-cache avec `st.cache_data`. Le script `calculations/update_data.py` contient la
-logique de téléchargement et de mise à jour de l'historique.
+`utils/data_loader.py` charge le CSV du Loto et met sa lecture en cache avec
+`st.cache_data`. Le script `calculations/update_data.py` contient la logique de
+téléchargement et de mise à jour de l'historique.
