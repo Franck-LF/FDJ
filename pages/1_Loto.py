@@ -5,6 +5,7 @@ from utils.ui import render_shared_layout
 from utils.data_loader import load_data_loto
 
 st.set_page_config(initial_sidebar_state="expanded")
+
 df = load_data_loto()
 nb_draws = df.shape[0]
 selected_draws = render_shared_layout(nb_draws, game="loto")
@@ -37,8 +38,10 @@ b1_frequencies = (
 )
 
 st.subheader("Fréquences d'apparition des numéros   ")
+
 # Display the frequency graphs for Numbers (N1, ... N5) and for lucky number 
 numbers_chart, b1_chart = st.columns([4, 1], gap="medium")
+
 with numbers_chart:
     # st.subheader("Fréquence des numéros")
     st.bar_chart(
@@ -61,4 +64,3 @@ with b1_chart:
 # Display the dataframe
 st.subheader("Historique des tirages")
 st.write(draws_to_analyze.iloc[::-1])
-
