@@ -21,5 +21,40 @@ df = pd.DataFrame(
 nb_draws = df.shape[0]
 selected_draws = render_shared_layout(nb_draws, game="eurodreams")
 
+
+# -----------------------------------------------------------------------------
+#
+# Calculus
+#
+# -----------------------------------------------------------------------------
+
+tab_frequency, tab_sum_mean_std, tab3 = st.tabs([
+    "Fréquences",
+    "Statistiques",
+    "Analyses"
+])
+
+
+# ---------------------------
+# Frequency of number
+# ---------------------------
+with tab_frequency:
+    pass
+
+# ---------------------------
+# Sum, Mean, Std
+# ---------------------------
+with tab_sum_mean_std:
+    pass
+
+
+# ---------------------------
+# 
+# ---------------------------
+with tab3:
+    pass
+
+
+
 st.caption("Données fictives de démonstration — à remplacer par le vrai fichier.")
 st.write(df.tail(selected_draws).iloc[::-1])
