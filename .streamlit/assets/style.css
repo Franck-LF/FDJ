@@ -228,3 +228,57 @@ header[data-testid="stHeader"] {
 [data-testid="stSidebarNav"] ul {
     gap: 3px;
 }
+
+
+
+
+/* -------------------------------------------------------------------------
+ *
+ * Tabs
+ *
+ * ------------------------------------------------------------------------- */
+
+
+/* Aligne les onglets et ajoute une séparation discrète avec leur contenu. */
+[data-testid="stTabs"] [data-baseweb="tab-list"] {
+    gap: 0.5rem;
+    border-bottom: 1px solid #d8e5f0;
+}
+
+/* Masque le soulignement natif, remplacé par un onglet actif en relief. */
+[data-testid="stTabs"] [data-baseweb="tab-highlight"] {
+    display: none;
+}
+
+/* Style des onglets inactifs : fond clair, texte bleu et coins arrondis. */
+[data-testid="stTabs"] [data-baseweb="tab"] {
+    height: auto;
+    padding: 0.65rem 1.1rem;
+    border: 1px solid transparent;
+    border-radius: 10px 10px 0 0;
+    background-color: #edf5fb;
+    color: #245276;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Met en évidence l'onglet sélectionné avec un dégradé bleu. */
+[data-testid="stTabs"] [data-baseweb="tab"][aria-selected="true"] {
+    border-color: #1769aa;
+    background: linear-gradient(120deg, #1769aa, #278bc5);
+    color: white !important;
+    box-shadow: 0 3px 10px rgba(23, 105, 170, 0.2);
+}
+
+/* Éclaircit légèrement l'onglet survolé sans remplacer le style actif. */
+[data-testid="stTabs"] [data-baseweb="tab"]:hover {
+    background-color: #dcecf7;
+    color: #124f7c;
+}
+
+/* Conserve un repère visible pour la navigation au clavier. */
+[data-testid="stTabs"] [data-baseweb="tab"]:focus-visible {
+    outline: 3px solid #f2b632;
+    outline-offset: 2px;
+}
