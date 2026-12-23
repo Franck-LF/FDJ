@@ -1,12 +1,14 @@
 
-from html import escape
-
 import pandas as pd
 import plotly.express as px
 import streamlit as st
 
 from calculations.loto.constants import COLUMNS_N
-from utils.ui import render_section_heading
+from utils.ui import (
+    render_interval_result,
+    render_section_heading,
+    render_summary_cards,
+)
 
 
 def render_tab_sum_mean_std(game, df):
@@ -73,22 +75,11 @@ def render_tab_sum_mean_std(game, df):
     render_section_heading("Résumé des sommes")
 
     with st.container(border=True):
-        st.markdown(
-            f"""
-            <div class="sum-extremes">
-                <div class="sum-extreme-card sum-extreme-card--min">
-                    <span class="sum-extreme-label">Somme minimale</span>
-                    <strong class="sum-extreme-value">{min_sum}</strong>
-                    <span class="sum-extreme-date" aria-label="Date du tirage">{escape(min_dates)}</span>
-                </div>
-                <div class="sum-extreme-card sum-extreme-card--max">
-                    <span class="sum-extreme-label">Somme maximale</span>
-                    <strong class="sum-extreme-value">{max_sum}</strong>
-                    <span class="sum-extreme-date" aria-label="Date du tirage">{escape(max_dates)}</span>
-                </div>
-            </div>
-            """,
-            unsafe_allow_html=True,
+        render_summary_cards(
+            [
+                ("Somme minimale", str(min_sum), min_dates, "min"),
+                ("Somme maximale", str(max_sum), max_dates, "max"),
+            ]
         )
 
         interval_rows = "".join(
@@ -144,24 +135,10 @@ def render_tab_sum_mean_std(game, df):
         ).sum()
         percentage_in_interval = draws_in_interval / len(draw_sums) * 100
         with result_column:
-            st.markdown(
-                f"""
-                <div class="sum-interval-result">
-                    <div class="sum-interval-result-summary">
-                        <span class="sum-interval-result-label">Part des tirages</span>
-                        <strong class="sum-interval-result-percentage">
-                            {percentage_in_interval:.1f} %
-                        </strong>
-                    </div>
-                    <span
-                        class="sum-interval-result-count"
-                        aria-label="{draws_in_interval} tirages concernés sur {len(draw_sums)}"
-                    >
-                        {draws_in_interval} / {len(draw_sums)} tirages
-                    </span>
-                </div>
-                """,
-                unsafe_allow_html=True,
+            render_interval_result(
+                percentage_in_interval,
+                draws_in_interval,
+                len(draw_sums),
             )
 
     # Préparation du graphique chronologique avec les numéros dans l'infobulle.

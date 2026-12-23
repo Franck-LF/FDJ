@@ -4,7 +4,11 @@ import plotly.express as px
 import streamlit as st
 
 from calculations.loto.constants import COLUMNS_N
-from utils.ui import render_section_heading
+from utils.ui import (
+    render_interval_result,
+    render_section_heading,
+    render_summary_cards,
+)
 
 
 def render_tab_std(game, df):
@@ -51,15 +55,20 @@ def render_tab_std(game, df):
         draw_dates[draw_std == max_std].dt.strftime("%d/%m/%Y")
     )
 
-    min_column, max_column, mean_column = st.columns(3, gap="medium")
-    with min_column:
-        st.metric("Écart-type minimal", f"{min_std:.2f}")
-        st.caption(f"Tirage du {min_dates}")
-    with max_column:
-        st.metric("Écart-type maximal", f"{max_std:.2f}")
-        st.caption(f"Tirage du {max_dates}")
-    with mean_column:
-        st.metric("Écart-type moyen", f"{draw_std.mean():.2f}")
+    render_section_heading("Résumé des écarts-types")
+    with st.container(border=True):
+        render_summary_cards(
+            [
+                ("Écart-type minimal", f"{min_std:.2f}", min_dates, "min"),
+                ("Écart-type maximal", f"{max_std:.2f}", max_dates, "max"),
+                (
+                    "Écart-type moyen",
+                    f"{draw_std.mean():.2f}",
+                    None,
+                    "mean",
+                ),
+            ]
+        )
 
     # Intervalles centraux selon plusieurs niveaux de couverture.
     interval_rows = []
@@ -91,36 +100,40 @@ def render_tab_std(game, df):
 
     # Part des tirages dont l'écart-type appartient à l'intervalle choisi.
     render_section_heading("Filtrer par intervalle d'écart-type")
-    slider_column, result_column = st.columns(
-        [3, 2],
-        gap="medium",
-        vertical_alignment="bottom",
-    )
-    if min_std == max_std:
-        selected_interval = (min_std, max_std)
-        with slider_column:
-            st.caption("Tous les tirages ont le même écart-type.")
-    else:
-        with slider_column:
-            selected_interval = st.slider(
-                "Intervalle des écarts-types",
-                min_value=min_std,
-                max_value=max_std,
-                value=(min_std, max_std),
-                step=0.01,
-                format="%.2f",
-                key=f"{game.lower()}_std_interval",
-            )
+    with st.container(border=True):
+        slider_column, result_column = st.columns(
+            [3, 2],
+            gap="medium",
+            vertical_alignment="center",
+        )
+        if min_std == max_std:
+            selected_interval = (min_std, max_std)
+            with slider_column:
+                st.caption("Tous les tirages ont le même écart-type.")
+        else:
+            with slider_column:
+                selected_interval = st.slider(
+                    "Intervalle des écarts-types",
+                    min_value=min_std,
+                    max_value=max_std,
+                    value=(min_std, max_std),
+                    step=0.01,
+                    format="%.2f",
+                    key=f"{game.lower()}_std_interval",
+                )
 
-    draws_in_interval = draw_std.between(
-        selected_interval[0],
-        selected_interval[1],
-        inclusive="both",
-    ).sum()
-    percentage_in_interval = draws_in_interval / len(draw_std) * 100
-    with result_column:
-        st.metric("Part des tirages", f"{percentage_in_interval:.1f} %")
-        st.caption(f"{draws_in_interval} tirages concernés sur {len(draw_std)}")
+        draws_in_interval = draw_std.between(
+            selected_interval[0],
+            selected_interval[1],
+            inclusive="both",
+        ).sum()
+        percentage_in_interval = draws_in_interval / len(draw_std) * 100
+        with result_column:
+            render_interval_result(
+                percentage_in_interval,
+                draws_in_interval,
+                len(draw_std),
+            )
 
     # Évolution chronologique avec les cinq numéros dans l'infobulle.
     std_by_draw = df[["date", *COLUMNS_N]].copy()
