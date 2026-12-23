@@ -1,4 +1,10 @@
 
+/* -------------------------------------------------------------------------
+ *
+ * Main page and Side bar
+ *
+ * -------------------------------------------------------------------------
+
 /* Masque la barre d’outils Streamlit, notamment le bouton « Deploy ». */
 [data-testid="stToolbar"] {
     display: none;
@@ -281,4 +287,234 @@ header[data-testid="stHeader"] {
 [data-testid="stTabs"] [data-baseweb="tab"]:focus-visible {
     outline: 3px solid #f2b632;
     outline-offset: 2px;
+}
+
+
+/* -------------------------------------------------------------------------
+ *
+ * Section headings shared by Loto analysis tabs
+ *
+ * ------------------------------------------------------------------------- */
+
+/* Titre de section décoratif utilisé par les onglets Somme, Fréquences et Écart-type. */
+[data-testid="stMarkdown"] h3.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 1.25rem 0 0.95rem;
+    padding: 0.55rem 0.85rem;
+    border-radius: 12px;
+    background: linear-gradient(100deg, #e5f2fb 0%, #f5fafe 72%, transparent 100%);
+    color: #174b70;
+    font-size: 1.2rem;
+    font-weight: 750;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+}
+
+/* Ligne décorative après le texte des titres de section. */
+.section-heading::after {
+    height: 2px;
+    flex: 1;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #a8cce3, transparent);
+    content: "";
+}
+
+
+
+/* -------------------------------------------------------------------------
+ *
+ *  Loto tab_sum_mean_std
+ *
+ * ------------------------------------------------------------------------- */
+
+
+/* Résumé compact des intervalles de sommes. */
+.sum-intervals {
+    margin: 0.75rem 0 1rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid #d8e5f0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #f8fbfe, #eef6fb);
+}
+
+/* Cartes compactes des sommes minimale et maximale. */
+.sum-extremes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+/* Présentation commune des cartes de sommes extrêmes. */
+.sum-extreme-card {
+    display: grid;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.1rem;
+    padding: 0.25rem;
+    border: 1px solid transparent;
+    border-radius: 12px;
+}
+
+/* Carte bleue pour la somme minimale. */
+.sum-extreme-card--min {
+    border-color: #b8ddf2;
+    background: linear-gradient(135deg, #f1f9fe, #dff1fb);
+    color: #155b86;
+}
+
+/* Carte orange pour la somme maximale. */
+.sum-extreme-card--max {
+    border-color: #f3d1a5;
+    background: linear-gradient(135deg, #fff9f0, #ffedda);
+    color: #92520d;
+}
+
+/* Libellé de chaque somme extrême. */
+.sum-extreme-label {
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    justify-self: start;
+    white-space: nowrap;
+}
+
+/* Valeur mise en évidence dans chaque carte. */
+.sum-extreme-value {
+    font-size: 1.3rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+    justify-self: center;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* Date associée à la somme extrême. */
+.sum-extreme-date {
+    font-size: 1rem;
+    justify-self: end;
+    opacity: 0.85;
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* Affiche pourcentage et décompte sur une ligne à côté du curseur. */
+.sum-interval-result {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.3rem;
+    min-height: 2.5rem;
+    white-space: nowrap;
+}
+
+/* Regroupe le libellé au-dessus du pourcentage. */
+.sum-interval-result-summary {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* Libellé du pourcentage de tirages dans l'intervalle. */
+.sum-interval-result-label {
+    color: #57758b;
+    font-size: 0.85rem;
+    line-height: 1.1;
+}
+
+/* Met en évidence la part des tirages sélectionnés. */
+.sum-interval-result-percentage {
+    color: #145b91;
+    font-size: 1.65rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.25;
+}
+
+/* Garde le nombre de tirages lisible dans l'espace restant. */
+.sum-interval-result-count {
+    color: #57758b;
+    font-size: 1.25rem;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Empile les cartes uniquement quand la largeur ne permet plus deux colonnes. */
+@media (max-width: 600px) {
+    .sum-extremes {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Autorise la date à revenir à la ligne sur les écrans très étroits. */
+@media (max-width: 420px) {
+    .sum-extreme-date {
+        white-space: normal;
+    }
+}
+
+/* Titre du tableau des intervalles. */
+.sum-intervals h4 {
+    margin: 0 0 0.5rem;
+    color: #174b70;
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+/* Tableau serré des couvertures et de leurs intervalles symétriques. */
+.sum-intervals table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    line-height: 1.25;
+}
+
+/* Cellules compactes avec une séparation légère entre les lignes. */
+.sum-intervals th,
+.sum-intervals td {
+    padding: 0.3rem 0.55rem;
+    border-bottom: 1px solid #dce8f1;
+    text-align: left;
+}
+
+/* En-tête du tableau des intervalles. */
+.sum-intervals th {
+    color: #57758b;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+/* Colonnes d'intervalle alignées à droite et mises en évidence. */
+.sum-intervals td:nth-child(2),
+.sum-intervals td:nth-child(4) {
+    color: #145b91;
+    font-weight: 700;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* Réduit les marges du tableau à quatre colonnes sur les petits écrans. */
+@media (max-width: 600px) {
+    .sum-intervals {
+        padding: 0.65rem;
+    }
+
+    .sum-intervals table {
+        font-size: 0.75rem;
+    }
+
+    .sum-intervals th,
+    .sum-intervals td {
+        padding: 0.3rem 0.25rem;
+    }
+}
+
+/* Évite une bordure inutile après la dernière ligne. */
+.sum-intervals tbody tr:last-child td {
+    border-bottom: 0;
 }

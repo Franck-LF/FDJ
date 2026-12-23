@@ -1,10 +1,18 @@
 
 import base64
+from html import escape
 from typing import Literal
 
 import streamlit as st
 
-from utils.constants import CSS_FILE, LOGO_FILE
+from utils.constants import CSS_FILE, LOGO_FILE, NB_DRAWS_DEFAULT
+
+
+def render_section_heading(title: str) -> None:
+    st.markdown(
+        f'<h3 class="section-heading">{escape(title)}</h3>',
+        unsafe_allow_html=True,
+    )
 
 
 def render_shared_layout(nb_draws: int,
@@ -42,7 +50,7 @@ def render_shared_layout(nb_draws: int,
                 "Nombre de tirages",
                 min_value=1,
                 max_value=nb_draws,
-                value=10,
+                value=NB_DRAWS_DEFAULT,
             )
         st.metric("Tirages affichés", selected_draws)
 
