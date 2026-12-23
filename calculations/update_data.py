@@ -7,6 +7,7 @@ import pandas as pd
 from pathlib import Path
 from zipfile import ZipFile
 
+from calculations.loto.constants import COLUMNS_N
 from utils.constants import DATA_DIR, LST_GAMES
 
 now = datetime.datetime.now()
@@ -24,10 +25,6 @@ OLD_LOTO_COLUMNS = [
     'boule_5', 
     'numero_chance',
 ]
-
-COLUMNS_N = [f'N{i}' for i in range(1, 6)]
-COLUMNS_B = ['B1']
-COLUMNS = ['numero_de_tirage', 'date'] + COLUMNS_N + COLUMNS_B
 
 filename = "latest"
 

@@ -7,6 +7,8 @@ PROCESSED_DATA_DIR = DATA_DIR / "processed"
 CSS_FILE = BASE_DIR / ".streamlit" / "assets" / "style.css"
 LOGO_FILE = BASE_DIR / ".streamlit" / "assets" / "logo.png"
 
+NB_DRAWS_DEFAULT = 100
+    
 LST_GAMES = [
     "Loto",
     # "EuroDreams",
