@@ -12,17 +12,15 @@ from utils.ui import (
 
 
 def render_tab_sum_mean_std(game, df):
-    """Display draw-sum frequencies, summary statistics, and a date chart.
+    """Affiche la distribution et les statistiques des sommes de tirages.
 
-    Computes the sum of columns N1 to N5 for each draw. The summary includes
-    minimum and maximum sums with their dates, plus central quantile intervals
-    from 90% down to 10%. A range slider reports the share of draws within a
-    chosen sum interval. The line-chart hover shows the five drawn numbers, and
-    the enriched draw history is displayed at the end.
+    Calcule la somme des cinq numéros principaux pour chaque tirage. L'onglet
+    présente les sommes extrêmes, des intervalles centraux, un filtre par
+    intervalle, un graphique chronologique et l'historique enrichi.
 
     Args:
-        game: Game name displayed in the chart headings.
-        df: DataFrame containing a ``date`` column and columns N1 to N5.
+        game: Nom du jeu utilisé pour isoler la clé du curseur.
+        df: Historique contenant une colonne ``date`` et les colonnes N1 à N5.
     """
 
     # Calcul des sommes de chaque tirage et de leur fréquence.
@@ -41,6 +39,7 @@ def render_tab_sum_mean_std(game, df):
 
     render_section_heading("Distribution des sommes")
 
+    # Graphique en barres de la fréquence de chaque somme.
     st.bar_chart(
         sum_frequencies,
         x="Somme",
@@ -141,13 +140,14 @@ def render_tab_sum_mean_std(game, df):
                 len(draw_sums),
             )
 
-    # Préparation du graphique chronologique avec les numéros dans l'infobulle.
+    # Préparation du graphique chronologique et des numéros dans l'infobulle.
     sum_by_draw = df[["date", *COLUMNS_N]].copy()
     sum_by_draw["Somme"] = draw_sums
     sum_by_draw["date"] = draw_dates
     sum_by_draw = sum_by_draw.sort_values("date")
 
     render_section_heading("Somme de chaque tirage")
+    # Évolution des sommes dans le temps.
     fig = px.line(
         sum_by_draw,
         x="date",

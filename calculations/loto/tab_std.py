@@ -12,16 +12,15 @@ from utils.ui import (
 
 
 def render_tab_std(game, df):
-    """Display per-draw standard deviations and their distribution.
+    """Affiche la distribution et l'évolution de l'écart-type des tirages.
 
-    The population standard deviation (``ddof=0``) is calculated across the
-    five main numbers in each draw. The tab shows its distribution, summary
-    intervals, evolution over time, and the draw history with the calculated
-    standard deviation.
+    L'écart-type de population (``ddof=0``) est calculé pour les cinq numéros
+    principaux de chaque tirage. L'onglet présente les statistiques, les
+    intervalles, un filtre, un graphique chronologique et l'historique enrichi.
 
     Args:
-        game: Game name displayed in the chart headings.
-        df: DataFrame containing a ``date`` column and columns N1 to N5.
+        game: Nom du jeu affiché dans le titre du graphique chronologique.
+        df: Historique contenant une colonne ``date`` et les colonnes N1 à N5.
     """
 
     # Calcul de l'écart-type des cinq numéros principaux de chaque tirage.
@@ -31,6 +30,7 @@ def render_tab_std(game, df):
     draw_dates = pd.to_datetime(df["date"])
 
     render_section_heading("Distribution des écarts-types")
+    # Histogramme de la distribution des écarts-types.
     histogram = px.histogram(
         x=draw_std,
         nbins=20,
@@ -135,13 +135,14 @@ def render_tab_std(game, df):
                 len(draw_std),
             )
 
-    # Évolution chronologique avec les cinq numéros dans l'infobulle.
+    # Préparation de la courbe chronologique et des numéros dans l'infobulle.
     std_by_draw = df[["date", *COLUMNS_N]].copy()
     std_by_draw["Écart-type"] = draw_std
     std_by_draw["date"] = draw_dates
     std_by_draw = std_by_draw.sort_values("date")
 
     render_section_heading(f"Écart-type de chaque tirage — {game}")
+    # Évolution chronologique de l'écart-type.
     fig = px.line(
         std_by_draw,
         x="date",

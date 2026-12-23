@@ -53,9 +53,7 @@ with tab_std:
 # modulo
 # ---------------------------
 with tab_modulo:
-    pass
-
-
+    render_tab_std("Loto", draws_to_analyze)
 
 # ---------------------------
 # 
