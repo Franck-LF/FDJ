@@ -1,5 +1,6 @@
 
 import pandas as pd
+import plotly.express as px
 import streamlit as st
 
 from calculations.loto.constants import COLUMNS_B, COLUMNS_N
@@ -40,21 +41,38 @@ def render_tab_frequency(game, df):
 
     with numbers_chart:
         # Fréquence des numéros principaux.
-        st.bar_chart(
+        numbers_figure = px.bar(
             number_frequencies,
             x="Numero",
             y="Occurrences",
             height=350,
+            labels={"Numero": "Numéro", "Occurrences": "Occurrences"},
+        )
+        numbers_figure.update_layout(
+            margin={"l": 20, "r": 20, "t": 20, "b": 20},
+        )
+        st.plotly_chart(
+            numbers_figure,
+            width="stretch",
+            config={"displayModeBar": False},
         )
 
     with b1_chart:
         # Fréquence du numéro Chance.
-        st.bar_chart(
+        b1_figure = px.bar(
             b1_frequencies,
             x=COLUMNS_B[0],
             y="Occurrences",
-            horizontal=False,
             height=350,
+            labels={COLUMNS_B[0]: "Numéro Chance", "Occurrences": "Occurrences"},
+        )
+        b1_figure.update_layout(
+            margin={"l": 20, "r": 20, "t": 20, "b": 20},
+        )
+        st.plotly_chart(
+            b1_figure,
+            width="stretch",
+            config={"displayModeBar": False},
         )
 
     render_section_heading("Historique des tirages")

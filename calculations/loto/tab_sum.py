@@ -40,13 +40,20 @@ def render_tab_sum_mean_std(game, df):
     render_section_heading("Distribution des sommes")
 
     # Graphique en barres de la fréquence de chaque somme.
-    st.bar_chart(
+    sum_chart = px.bar(
         sum_frequencies,
         x="Somme",
         y="Occurrences",
-        x_label="",
-        y_label="",
         height=350,
+        labels={"Somme": "", "Occurrences": ""},
+    )
+    sum_chart.update_layout(
+        margin={"l": 20, "r": 20, "t": 20, "b": 20},
+    )
+    st.plotly_chart(
+        sum_chart,
+        width="stretch",
+        config={"displayModeBar": False},
     )
 
     # Calcul des sommes extrêmes, de leurs dates et des intervalles centraux.
